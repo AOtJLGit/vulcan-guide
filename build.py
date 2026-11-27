@@ -97,7 +97,7 @@ def build(src, path, out, now):
         # Real channels (.us, .uk) beat Pluto/Sirius/team feeds; more listings break ties.
         good = 2 if re.search(r"\.(us|uk|gb|ca)$", cid, re.I) else 1
         prio = (good, len(items))
-        for k in guide_keys(names.get(cid, "")):
+        for k in guide_keys(names.get(cid, ""), cid):
             add(k, fname, prio)
         ck = call_key(cid)
         if ck:
