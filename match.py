@@ -28,6 +28,34 @@ EVENT = re.compile(r"^[A-Z+]{2,6} (?:0\d{1,2}|\d{1,3} ?:)$")
 REGION = {"USA": "us", "US": "us", "UK": "gb", "GB": "gb"}
 COUNTRY_TAIL = {"USA", "US", "UK"}
 WEST_SHIFT = 3 * 3600
+# Old or provider names -> the name the guide uses now (HBO and Cinemax renamed six channels in Sept 2025;
+# EPIX became MGM+; Showtime's main channel is Paramount+ with Showtime). Josh's side only: the guide's
+# keys don't change. Same table in GuideKeys.brs.
+RENAMED = {
+    "HBO2": "HBOHITS",
+    "HBOSIGNATURE": "HBODRAMA",
+    "HBOZONE": "HBOMOVIES",
+    "MOREMAX": "CINEMAXHITS",
+    "ACTIONMAX": "CINEMAXACTION",
+    "5STARMAX": "CINEMAXCLASSICS",
+    "SHOWTIME": "PARAMOUNTWITHSHOWTIME",
+    "SHOWCASE": "SHOWTIMESHOWCASE",
+    "EPIX": "MGM",
+    "EPIX2": "MGMHITS",
+    "EPIXHITS": "MGMMARQUEE",
+    "EPIXDRIVEIN": "MGMDRIVEIN",
+    "MGMDRIVE": "MGMDRIVEIN",
+    "TURNERCLASSICMOVIES": "TCM",
+    "FXM": "FXMOVIES",
+    "LMN": "LIFETIMEMOVIESNETWORK",
+    "LIFETIMEMOVIES": "LIFETIMEMOVIESNETWORK",
+    "PARAMOUNT": "PARAMOUNTNETWORK",
+    "HALLMARKMANDM": "HALLMARKMOVIESANDMYSTERIES",
+    "FMCFAMILYMOVIECLASSICS": "FAMILYMOVIECLASSICS",
+    "SONYMOVIES": "SONYMOVIECHANNEL",
+    "SKYCINEMASCIFI": "SKYCINEMASCIFIHORROR",
+    "SKYCINEMASELECTOSCARS": "SKYCINEMASELECT",
+}
 
 
 def parse(name):
@@ -89,6 +117,7 @@ def channel_plan(name):
     bases = list(p["bases"])
     if bases and not bases[0].endswith("TV"):
         bases.append(bases[0] + "TV")
+    bases += [RENAMED[b] for b in p["bases"] if b in RENAMED]
     tags = ["4k:" if p["is4k"] else ""]
     if p["pluto"]:
         tags = ["pluto:" + tags[0], tags[0]]
